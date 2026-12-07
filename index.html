@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thư đêm muộn — THPT Định Quán</title>
+<meta name="description" content="Nơi học sinh Trường THPT Định Quán gửi tâm sự ẩn danh đến Ban tư vấn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1830">
+<link rel="icon" type="image/png" sizes="64x64" href="logo-64.png">
+<link rel="apple-touch-icon" href="logo-192.png">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0F1830;overflow:hidden}
+  iframe{display:block;border:0;width:100%;height:100%}
+  /* Chữ chỉ hiện khi iframe không tải được (trình duyệt chặn khung nhúng). */
+  .du-phong{position:fixed;inset:0;z-index:-1;display:grid;place-items:center;padding:24px;
+    text-align:center;color:#BFCCE6;font:15px/1.7 system-ui,sans-serif}
+  .du-phong a{color:#F5D88A}
+</style>
+</head>
+<body>
+  <div class="du-phong">
+    <p>
+      Trang đang mở Thư đêm muộn…<br>
+      Nếu mãi không hiện, bấm
+      <a id="du-phong-link" href="#">vào đây để mở trực tiếp</a>.
+    </p>
+  </div>
+
+  <iframe
+    id="khung"
+    title="Thư đêm muộn — Trường THPT Định Quán"
+    allow="clipboard-write"
+    referrerpolicy="no-referrer"></iframe>
+
+<script>
+/*
+  Vì sao có trang này: web app Apps Script khi mở thẳng luôn bị Google chèn
+  một thanh "Ứng dụng này do một người dùng Google Apps Script tạo".
+  Thanh đó thuộc trang bao ngoài của Google, code của mình không gỡ được.
+  Nhúng app vào khung này thì thanh đó nằm ngoài tầm nhìn của học sinh.
+
+  Đổi bản triển khai thì sửa đúng một dòng URL dưới đây.
+*/
+var URL_APP = 'https://script.google.com/macros/s/AKfycbwK6hx-W325cAUMpRmnBkJZULmbguxMEqOj7brqsqwCHi1EX5r8uAJZ3SqIpRtZnKA4rQ/exec';
+
+document.getElementById('khung').src = URL_APP;
+document.getElementById('du-phong-link').href = URL_APP;
+
+/* Điện thoại: thanh địa chỉ co lại làm 100% hụt chiều cao. Đo bằng pixel thật. */
+function doChieuCao() {
+  var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  document.getElementById('khung').style.height = h + 'px';
+}
+doChieuCao();
+window.addEventListener('resize', doChieuCao);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', doChieuCao);
+</script>
+</body>
+</html>
