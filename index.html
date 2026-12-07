@@ -12,19 +12,37 @@
 <style>
   html,body{margin:0;padding:0;height:100%;background:#0F1830;overflow:hidden}
   iframe{display:block;border:0;width:100%;height:100%}
-  /* Chữ chỉ hiện khi iframe không tải được (trình duyệt chặn khung nhúng). */
-  .du-phong{position:fixed;inset:0;z-index:-1;display:grid;place-items:center;padding:24px;
-    text-align:center;color:#BFCCE6;font:15px/1.7 system-ui,sans-serif}
-  .du-phong a{color:#F5D88A}
+
+  /* Lớp đỡ. Nằm DƯỚI khung lúc bình thường; khi khung không báo về thì
+     nhảy lên trên, vì lúc đó thứ trong khung là trang lỗi của Google. */
+  .do{position:fixed;inset:0;z-index:-1;display:grid;place-items:center;padding:28px;
+    text-align:center;color:#BFCCE6;background:#0F1830;
+    font:15px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .do.hien{z-index:5}
+  .do .hop{max-width:30rem}
+  .do h1{font-size:19px;margin:0 0 14px;color:#F2F6FF;font-weight:700}
+  .do p{margin:0 0 14px}
+  .do .nut{display:inline-block;margin:6px 0 18px;padding:13px 22px;border-radius:14px;
+    background:#F5D88A;color:#3A2E08;font-weight:700;text-decoration:none}
+  .do .nho{font-size:13.5px;color:#A3B2D0}
+  .do .nho b{color:#BFCCE6}
 </style>
 </head>
 <body>
-  <div class="du-phong">
-    <p>
-      Trang đang mở Thư đêm muộn…<br>
-      Nếu mãi không hiện, bấm
-      <a id="du-phong-link" href="#">vào đây để mở trực tiếp</a>.
-    </p>
+  <div class="do" id="do">
+    <div class="hop">
+      <h1 id="do-tieu-de">Đang mở Thư đêm muộn…</h1>
+      <div id="do-chi-tiet" hidden>
+        <p>Trang không mở được trong khung này. Bấm nút dưới để vào thẳng:</p>
+        <a class="nut" id="do-link" href="#" rel="noopener">Mở Thư đêm muộn</a>
+        <p class="nho">
+          Nếu vào thẳng vẫn không được, máy em đang đăng nhập Google và Google
+          chặn ở bước chọn tài khoản. Hai cách đều xong trong mười giây:
+          mở lại bằng <b>cửa sổ ẩn danh</b>, hoặc thoát bớt tài khoản Google
+          rồi mở lại. Thư đêm muộn <b>không cần</b> em đăng nhập gì cả.
+        </p>
+      </div>
+    </div>
   </div>
 
   <iframe
@@ -45,7 +63,37 @@
 var URL_APP = 'https://script.google.com/macros/s/AKfycbwK6hx-W325cAUMpRmnBkJZULmbguxMEqOj7brqsqwCHi1EX5r8uAJZ3SqIpRtZnKA4rQ/exec';
 
 document.getElementById('khung').src = URL_APP;
-document.getElementById('du-phong-link').href = URL_APP;
+document.getElementById('do-link').href = URL_APP;
+
+/*
+  Khung có thật sự chứa app không?
+
+  Không đọc được: khung khác tên miền, nên `onload` vẫn chạy kể cả khi bên
+  trong là trang lỗi "Sorry, unable to open the file at this time" của Google
+  — chuyện xảy ra khi trình duyệt đang đăng nhập Google, vì bộ chọn tài khoản
+  không hiện được bên trong khung nhúng từ trang khác.
+
+  Cách biết duy nhất là để app tự lên tiếng: giaodien/js/app.html gửi về chuỗi
+  'tdm-san-sang' sau khi dựng xong. Im lặng quá 7 giây thì coi như hỏng và
+  hiện đường mở trực tiếp — thà em bấm thêm một nút còn hơn nhìn một trang
+  lỗi tiếng Anh rồi bỏ đi.
+*/
+var sanSang = false;
+var CHO_GIAY = 7;
+
+window.addEventListener('message', function (e) {
+  if (e.data === 'tdm-san-sang') {
+    sanSang = true;
+    document.getElementById('do').classList.remove('hien');
+  }
+});
+
+setTimeout(function () {
+  if (sanSang) return;
+  document.getElementById('do-tieu-de').textContent = 'Mở giúp em một lối khác nhé';
+  document.getElementById('do-chi-tiet').hidden = false;
+  document.getElementById('do').classList.add('hien');
+}, CHO_GIAY * 1000);
 
 /* Điện thoại: thanh địa chỉ co lại làm 100% hụt chiều cao. Đo bằng pixel thật. */
 function doChieuCao() {
