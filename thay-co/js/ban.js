@@ -307,6 +307,13 @@
      ['Mong muốn', t.mong_muon_nhan], ['Thường kể với', t.doi_tuong_nhan]]
       .forEach(function (c) { if (c[1]) the.appendChild(el('span', '', c[0] + ': ' + c[1])); });
     kChon.appendChild(the);
+    /* Câu "em có muốn thầy cô tìm gặp em không" đứng riêng, không lẫn vào
+       dãy chip: nó là thứ quyết định thầy cô làm gì tiếp theo. */
+    if (t.mong_gap_mat_nhan) {
+      kChon.appendChild(el('p', 'mo nho',
+        'Em có muốn thầy cô tìm gặp: ' + t.mong_gap_mat_nhan
+        + (t.lien_he ? '' : ' — nhưng em không để lại liên hệ nào.')));
+    }
     o.appendChild(kChon);
 
     if (t.lien_he) {

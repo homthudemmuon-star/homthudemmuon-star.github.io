@@ -141,6 +141,16 @@
     } else {
       n.appendChild(tieuDe('Em mong điều gì ở lá thư này?', ''));
       n.appendChild(nhomChon('mong_muon', 'mong_muon', false, ''));
+      /* Hỏi thẳng chuyện gặp mặt, vì ô liên hệ tự điền ở màn cuối thì mười
+         lá trống cả mười. Em chọn "Có" cũng vẫn ẩn danh — thầy cô chỉ biết
+         là có người muốn gặp, không biết là ai, trừ khi em tự để lại tên. */
+      /* Chỉ vẽ khi tab NoiDung đã có nhóm này. Máy chủ chưa chạy cài đặt
+         thì em thấy một câu hỏi không có lựa chọn nào — thà không hỏi. */
+      if ((DU_LIEU.mong_gap || []).length) {
+        n.appendChild(tieuDe('Em có muốn thầy cô tìm gặp em không?',
+          'Chọn gì cũng được, và chọn rồi vẫn đổi ý được. Em không để lại tên thì thầy cô vẫn không biết em là ai.'));
+        n.appendChild(nhomChon('mong_gap', 'mong_gap_mat', false, ''));
+      }
     }
     $('nut-lui').textContent = BUOC === 0 ? 'Quay lại' : 'Bước trước';
     $('nut-tien').textContent = BUOC === 3 ? 'Đọc lại thư' : 'Tiếp tục';
@@ -254,6 +264,7 @@
     them(d, 'Chuyện của em thuộc về', (CHU_NHAP.chu_de || []).map(function (m) { return nhan('chu_de', m); }).join(' · '));
     (DU_LIEU.cau_hoi || []).forEach(function (c) { them(d, c.nhan, CHU_NHAP[c.ma]); });
     them(d, 'Em mong điều gì', nhan('mong_muon', CHU_NHAP.mong_muon));
+    if ((DU_LIEU.mong_gap || []).length) them(d, 'Em có muốn thầy cô tìm gặp', nhan('mong_gap', CHU_NHAP.mong_gap_mat));
     $('gui-loi').hidden = true;
     di('man-xem-lai');
   }
@@ -278,6 +289,7 @@
       doi_tuong: CHU_NHAP.doi_tuong || '',
       chu_de: CHU_NHAP.chu_de || [],
       mong_muon: CHU_NHAP.mong_muon || '',
+      mong_gap_mat: CHU_NHAP.mong_gap_mat || '',
       tam_trang: CHU_NHAP.tam_trang || '',
       thuc_trang: CHU_NHAP.thuc_trang || '',
       hoan_canh: CHU_NHAP.hoan_canh || '',
