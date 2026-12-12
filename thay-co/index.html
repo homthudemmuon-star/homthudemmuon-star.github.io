@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
 <title>Bàn tư vấn — Thư đêm muộn</title>
 <link rel="icon" href="../logo-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +16,15 @@
 
 <header class="thanh" id="thanh" hidden>
   <div class="thanh-trai">
+    <button type="button" class="nut nhe chi-hep" id="nut-ve-ds" aria-label="Về danh sách">←</button>
+    <span class="hieu">Thư đêm muộn</span>
+    <span class="vach" aria-hidden="true"></span>
     <strong>Bàn tư vấn</strong>
-    <span class="nhan-moi-truong" id="nhan-moi-truong"></span>
+    <span class="nhan nhan-thu" id="nhan-moi-truong" hidden>BẢN THỬ</span>
   </div>
   <div class="thanh-phai">
-    <span id="toi-la" class="mo"></span>
-    <button type="button" id="nut-nen" class="nut nhe" aria-label="Đổi nền sáng/tối">◐</button>
+    <span id="toi-la" class="mo chi-rong"></span>
+    <button type="button" id="nut-nen" class="nut nhe" aria-label="Đổi nền sáng/tối" title="Đổi nền sáng/tối">◐</button>
     <button type="button" id="nut-thoat" class="nut nhe">Thoát</button>
   </div>
 </header>
@@ -29,7 +33,7 @@
 
   <!-- ───── đăng nhập ───── -->
   <section id="man-dang-nhap" class="man giua">
-    <form class="the hep" id="form-dang-nhap">
+    <form class="the hep" id="form-dang-nhap" novalidate>
       <h1>Bàn tư vấn</h1>
       <p class="mo">Thư đêm muộn — THPT Định Quán</p>
       <label for="o-email">Email</label>
@@ -38,60 +42,85 @@
       <input id="o-mat-khau" type="password" autocomplete="current-password" required>
       <p class="loi" id="loi-dang-nhap" role="alert" hidden></p>
       <button type="submit" class="nut chinh" id="nut-dang-nhap">Đăng nhập</button>
+      <p class="mo nho chan-the">Chỉ tài khoản Ban tư vấn mới vào được. Thư của học sinh không nằm trên trang này.</p>
     </form>
   </section>
 
   <!-- ───── mã một lần ───── -->
   <section id="man-otp" class="man giua" hidden>
-    <form class="the hep" id="form-otp">
+    <form class="the hep" id="form-otp" novalidate>
       <h1>Mã một lần</h1>
-      <p class="mo">Thầy/cô xem hộp thư, mã gồm 6 chữ số và sống trong 5 phút.</p>
+      <p class="mo" id="otp-gui-toi">Mã gồm 6 chữ số, vừa được gửi tới hộp thư của thầy/cô và sống trong 5 phút.</p>
       <label for="o-otp">Mã</label>
-      <input id="o-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <input id="o-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="o-ma" required>
       <label class="hang-chon"><input type="checkbox" id="o-nho-may" checked>
-        Nhớ máy này 30 ngày</label>
+        <span>Nhớ máy này 30 ngày</span></label>
       <p class="mo nho">Mỗi lần gửi mã tốn một lượt email dùng chung với chuông báo thư Khẩn.</p>
       <p class="loi" id="loi-otp" role="alert" hidden></p>
       <button type="submit" class="nut chinh" id="nut-otp">Vào</button>
-      <button type="button" class="nut nhe" id="nut-huy-otp">Quay lại</button>
+      <button type="button" class="nut rong" id="nut-huy-otp">Quay lại</button>
     </form>
   </section>
 
   <!-- ───── đổi mật khẩu ───── -->
   <section id="man-doi-mk" class="man giua" hidden>
-    <form class="the hep" id="form-doi-mk">
+    <form class="the hep" id="form-doi-mk" novalidate>
       <h1>Đặt mật khẩu mới</h1>
       <p class="mo">Mật khẩu hiện tại là mật khẩu tạm. Thầy/cô đặt lại trước khi làm việc.</p>
       <label for="o-mk-cu">Mật khẩu hiện tại</label>
       <input id="o-mk-cu" type="password" autocomplete="current-password" required>
-      <label for="o-mk-moi">Mật khẩu mới (ít nhất 10 ký tự)</label>
+      <label for="o-mk-moi">Mật khẩu mới</label>
       <input id="o-mk-moi" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="mo nho">Ít nhất 10 ký tự. Dùng một câu ngắn dễ nhớ thì hơn một chuỗi ký tự lạ.</p>
       <p class="loi" id="loi-doi-mk" role="alert" hidden></p>
       <button type="submit" class="nut chinh">Lưu</button>
     </form>
   </section>
 
-  <!-- ───── danh sách ───── -->
-  <section id="man-ds" class="man" hidden>
-    <div class="loc" id="loc" role="tablist"></div>
-    <div class="hang-tim">
-      <input id="o-tim" type="search" placeholder="Tìm theo mã thư, chủ đề, người xử lý…">
-      <button type="button" class="nut nhe" id="nut-lam-moi">Làm mới</button>
+  <!-- ───── bàn làm việc ───── -->
+  <section id="man-ban" class="man ban" hidden>
+    <aside class="cot-trai" id="cot-trai">
+      <div class="hang-tim">
+        <input id="o-tim" type="search" placeholder="Tìm mã thư, chủ đề, người xử lý…" aria-label="Tìm thư">
+        <button type="button" class="nut nhe" id="nut-lam-moi" aria-label="Làm mới" title="Làm mới">⟳</button>
+      </div>
+      <div class="loc" id="loc" role="tablist" aria-label="Lọc thư"></div>
+      <p class="mo nho ghi-chu">Ô tìm không soi nội dung thư.</p>
+      <div id="bang-thu" class="bang" role="list"></div>
+      <p class="mo trong" id="ds-trong" hidden>Không có lá thư nào ở mục này.</p>
+    </aside>
+    <div class="cot-phai" id="cot-phai">
+      <div id="chi-tiet" class="chi-tiet"></div>
+      <div id="chua-chon" class="chua-chon mo">
+        <p>Chọn một lá thư bên trái để đọc.</p>
+        <p class="nho">Nội dung thư chỉ hiện khi thầy/cô mở đúng một lá, và mỗi lần mở đều được ghi vào Nhật ký.</p>
+      </div>
     </div>
-    <p class="mo nho">Ô tìm không soi nội dung thư.</p>
-    <div id="bang-thu" class="bang"></div>
-    <p class="mo" id="ds-trong" hidden>Không có lá thư nào ở mục này.</p>
-  </section>
-
-  <!-- ───── một lá thư ───── -->
-  <section id="man-thu" class="man" hidden>
-    <button type="button" class="nut nhe" id="nut-ve-ds">← Danh sách</button>
-    <div id="chi-tiet"></div>
   </section>
 
 </main>
 
-<p class="chan mo nho">Thư đêm muộn · Bàn tư vấn · nội dung thư không rời khỏi màn hình này.</p>
+<dialog id="hop-doi-muc">
+  <form method="dialog" id="form-doi-muc">
+    <h2>Đổi mức lá thư</h2>
+    <label for="o-muc-moi">Mức mới</label>
+    <select id="o-muc-moi">
+      <option value="Khẩn">Khẩn</option>
+      <option value="Ưu tiên">Ưu tiên</option>
+      <option value="Thường">Thường</option>
+      <option value="Tích cực">Tích cực</option>
+    </select>
+    <label for="o-ly-do">Vì sao đổi?</label>
+    <textarea id="o-ly-do" rows="3" placeholder="Người đọc sau cần biết căn cứ của thầy/cô."></textarea>
+    <p class="loi" id="loi-doi-muc" role="alert" hidden></p>
+    <div class="hang-nut phai">
+      <button type="button" class="nut rong" id="nut-huy-muc">Thôi</button>
+      <button type="button" class="nut chinh" id="nut-luu-muc">Đổi mức</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="loa" class="loa" role="status" aria-live="polite"></div>
 
 <script src="js/api-tc.js"></script>
 <script src="js/ban.js"></script>
