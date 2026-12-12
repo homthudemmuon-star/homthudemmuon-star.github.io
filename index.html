@@ -2,107 +2,140 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thư đêm muộn — THPT Định Quán</title>
-<meta name="description" content="Nơi học sinh Trường THPT Định Quán gửi tâm sự ẩn danh đến Ban tư vấn.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0F1830">
-<link rel="icon" type="image/png" sizes="64x64" href="logo-64.png">
-<link rel="apple-touch-icon" href="logo-192.png">
-<style>
-  html,body{margin:0;padding:0;height:100%;background:#0F1830;overflow:hidden}
-  iframe{display:block;border:0;width:100%;height:100%}
-
-  /* Lớp đỡ. Nằm DƯỚI khung lúc bình thường; khi khung không báo về thì
-     nhảy lên trên, vì lúc đó thứ trong khung là trang lỗi của Google. */
-  .do{position:fixed;inset:0;z-index:-1;display:grid;place-items:center;padding:28px;
-    text-align:center;color:#BFCCE6;background:#0F1830;
-    font:15px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .do.hien{z-index:5}
-  .do .hop{max-width:30rem}
-  .do h1{font-size:19px;margin:0 0 14px;color:#F2F6FF;font-weight:700}
-  .do p{margin:0 0 14px}
-  .do .nut{display:inline-block;margin:6px 0 18px;padding:13px 22px;border-radius:14px;
-    background:#F5D88A;color:#3A2E08;font-weight:700;text-decoration:none}
-  .do .nho{font-size:13.5px;color:#A3B2D0}
-  .do .nho b{color:#BFCCE6}
-</style>
+<meta name="description" content="Viết cho thầy cô điều em chưa nói được. Thư ẩn danh, không cần tài khoản.">
+<link rel="icon" href="logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/trang.css">
 </head>
 <body>
-  <div class="do" id="do">
-    <div class="hop">
-      <h1 id="do-tieu-de">Đang mở Thư đêm muộn…</h1>
-      <div id="do-chi-tiet" hidden>
-        <p>Trang không mở được trong khung này. Bấm nút dưới để vào thẳng:</p>
-        <a class="nut" id="do-link" href="#" rel="noopener">Mở Thư đêm muộn</a>
-        <p class="nho">
-          Nếu vào thẳng vẫn không được, máy em đang đăng nhập Google và Google
-          chặn ở bước chọn tài khoản. Hai cách đều xong trong mười giây:
-          mở lại bằng <b>cửa sổ ẩn danh</b>, hoặc thoát bớt tài khoản Google
-          rồi mở lại. Thư đêm muộn <b>không cần</b> em đăng nhập gì cả.
-        </p>
+<div class="boc">
+
+  <header class="dau">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 1 0-12z" fill="#F5D88A"/>
+      <circle cx="18" cy="6" r="1.4" fill="#A99BCB"/>
+      <rect x="3" y="14" width="18" height="7" rx="2.5" stroke="#263A5B" stroke-width="1.6"/>
+      <path d="M3.6 14.6 12 19l8.4-4.4" stroke="#A99BCB" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div><b>Thư đêm muộn</b><br><span>THPT Định Quán</span></div>
+  </header>
+
+  <main id="than">
+
+    <!-- ───── màn chào ───── -->
+    <section id="man-chao">
+      <h1>Viết cho thầy cô điều em chưa nói được</h1>
+      <p class="de">Thư của em là ẩn danh. Trang này không hỏi tên, không hỏi email, không ghi lại máy của em. Em viết xong sẽ nhận một mã riêng để xem thầy cô đã trả lời chưa.</p>
+      <div class="the giay">
+        <h2>Em muốn làm gì?</h2>
+        <div class="hang">
+          <button class="nut" data-di="man-cong">Viết một lá thư</button>
+          <button class="nut phu" data-di="man-tra-cuu">Xem thư em đã gửi</button>
+        </div>
       </div>
-    </div>
-  </div>
+      <p class="de" style="font-size:14.5px">Thư có thể chưa được đọc ngay trong đêm, nhưng chắc chắn sẽ được thầy cô lắng nghe.</p>
+    </section>
 
-  <iframe
-    id="khung"
-    title="Thư đêm muộn — Trường THPT Định Quán"
-    allow="clipboard-write"
-    referrerpolicy="no-referrer"></iframe>
+    <!-- ───── cổng vào ───── -->
+    <section id="man-cong" hidden>
+      <h1>Mã của trường</h1>
+      <p class="de">Mã in cạnh mã QR trên poster trong lớp em. Máy này sẽ nhớ, lần sau em không phải nhập lại.</p>
+      <div id="cong-loi" class="loi" hidden></div>
+      <div class="the giay">
+        <label class="hoi" for="o-cong">Em nhập mã ở đây</label>
+        <input type="text" id="o-cong" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ví dụ: DQ2026">
+        <div class="hang">
+          <button class="nut" id="nut-cong">Vào viết thư</button>
+          <button class="nut phu nho" id="nut-khong-ma" hidden>Mình không có mã</button>
+        </div>
+      </div>
+      <button class="nut phu nho" data-di="man-chao">Quay lại</button>
+    </section>
 
-<script>
-/*
-  Vì sao có trang này: web app Apps Script khi mở thẳng luôn bị Google chèn
-  một thanh "Ứng dụng này do một người dùng Google Apps Script tạo".
-  Thanh đó thuộc trang bao ngoài của Google, code của mình không gỡ được.
-  Nhúng app vào khung này thì thanh đó nằm ngoài tầm nhìn của học sinh.
+    <!-- ───── 4 bước ───── -->
+    <section id="man-viet" hidden>
+      <div class="buoc" id="thanh-buoc" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="cuu-tro" class="cuu" hidden>
+        <b>Em không một mình — luôn có người ở đây với em</b>
+        <ul>
+          <li>Tổng đài Quốc gia Bảo vệ Trẻ em: <a href="tel:111">111</a> — miễn phí, 24/7</li>
+          <li>Cấp cứu: <a href="tel:115">115</a></li>
+          <li>Đường dây nóng Ngày Mai: <a href="tel:0963061414">096 306 1414</a> — Thứ 4 đến CN, 13:00–20:30</li>
+        </ul>
+      </div>
+      <div id="noi-buoc"></div>
+      <div class="hang cuoi">
+        <button class="nut phu" id="nut-lui">Quay lại</button>
+        <button class="nut" id="nut-tien">Tiếp tục</button>
+      </div>
+    </section>
 
-  Đổi bản triển khai thì sửa đúng một dòng URL dưới đây.
-*/
-var URL_APP = 'https://script.google.com/macros/s/AKfycbwK6hx-W325cAUMpRmnBkJZULmbguxMEqOj7brqsqwCHi1EX5r8uAJZ3SqIpRtZnKA4rQ/exec';
+    <!-- ───── xem lại ───── -->
+    <section id="man-xem-lai" hidden>
+      <h1>Đọc lại một lượt nhé</h1>
+      <p class="de">Đây là màn hình cuối trước khi thư rời tay em.</p>
+      <div class="the giay"><dl class="xem-lai" id="noi-xem-lai"></dl></div>
+      <div class="the trang">
+        <label class="hoi">Nếu em muốn thầy cô liên hệ lại (không bắt buộc)</label>
+        <div class="chon doi">
+          <input type="text" id="o-ten" placeholder="Tên em muốn được gọi" autocomplete="off">
+          <input type="text" id="o-lop" placeholder="Lớp" autocomplete="off">
+        </div>
+        <div style="margin-top:9px"><input type="text" id="o-dt" placeholder="Số điện thoại hoặc Zalo" autocomplete="off" inputmode="tel"></div>
+        <p class="dem" style="text-align:left">Em để trống cả ba ô cũng được. Thư vẫn được đọc như nhau.</p>
+      </div>
+      <input type="text" id="o-bay" class="bay" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="gui-loi" class="loi" hidden></div>
+      <div class="hang cuoi">
+        <button class="nut phu" id="nut-sua">Sửa lại</button>
+        <button class="nut" id="nut-gui">Gửi thư của em</button>
+      </div>
+    </section>
 
-document.getElementById('khung').src = URL_APP;
-document.getElementById('do-link').href = URL_APP;
+    <!-- ───── đã gửi ───── -->
+    <section id="man-da-gui" hidden>
+      <h1>Thư của em đã đến nơi</h1>
+      <p class="de">Em giữ mã này nhé — đây là cách duy nhất để em xem thầy cô đã trả lời chưa. Chụp màn hình cũng được.</p>
+      <div class="ma-boc">
+        <div class="ma" id="ma-thu">ĐQ-····-····</div>
+        <p>mã thư của em</p>
+      </div>
+      <div class="hang">
+        <button class="nut" id="nut-chep">Sao chép mã</button>
+        <button class="nut phu" data-di="man-tra-cuu">Xem tiến trình thư</button>
+      </div>
+      <div class="the giay" style="margin-top:18px">
+        <p style="margin:0">Thư có thể chưa được đọc ngay trong đêm, nhưng chắc chắn sẽ được thầy cô lắng nghe. Nếu em cần nói chuyện với ai đó ngay bây giờ, gọi <a href="tel:111">111</a> — miễn phí, 24/7.</p>
+      </div>
+    </section>
 
-/*
-  Khung có thật sự chứa app không?
+    <!-- ───── tra cứu ───── -->
+    <section id="man-tra-cuu" hidden>
+      <h1>Xem thư em đã gửi</h1>
+      <p class="de">Em nhập mã nhận được lúc gửi thư. Gõ chữ thường cũng được.</p>
+      <div class="the giay">
+        <label class="hoi" for="o-ma">Mã thư của em</label>
+        <input type="text" id="o-ma" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ĐQ-····-····">
+        <div class="hang"><button class="nut" id="nut-tra">Xem thư</button>
+        <button class="nut phu nho" data-di="man-chao">Quay lại</button></div>
+      </div>
+      <div id="tra-loi-loi" class="loi" hidden></div>
+      <div id="tra-ket-qua" hidden></div>
+    </section>
 
-  Không đọc được: khung khác tên miền, nên `onload` vẫn chạy kể cả khi bên
-  trong là trang lỗi "Sorry, unable to open the file at this time" của Google
-  — chuyện xảy ra khi trình duyệt đang đăng nhập Google, vì bộ chọn tài khoản
-  không hiện được bên trong khung nhúng từ trang khác.
+  </main>
 
-  Cách biết duy nhất là để app tự lên tiếng: giaodien/js/app.html gửi về chuỗi
-  'tdm-san-sang' sau khi dựng xong. Im lặng quá 7 giây thì coi như hỏng và
-  hiện đường mở trực tiếp — thà em bấm thêm một nút còn hơn nhìn một trang
-  lỗi tiếng Anh rồi bỏ đi.
-*/
-var sanSang = false;
-var CHO_GIAY = 7;
+  <footer>
+    <p>Cần nói chuyện với ai đó ngay bây giờ: <a href="tel:111">111</a> (Bảo vệ Trẻ em, 24/7) · <a href="tel:115">115</a> (cấp cứu) · <a href="tel:0963061414">096 306 1414</a> (Ngày Mai, T4–CN 13:00–20:30)</p>
+    <p>Trang này không thu thập tên, email hay thiết bị của em. Nhưng nếu em kể một chuyện rất cụ thể, thầy cô đọc thư vẫn có thể đoán ra em là ai — mình nói trước để em biết mà chọn cách viết.</p>
+  </footer>
+</div>
 
-window.addEventListener('message', function (e) {
-  if (e.data === 'tdm-san-sang') {
-    sanSang = true;
-    document.getElementById('do').classList.remove('hien');
-  }
-});
-
-setTimeout(function () {
-  if (sanSang) return;
-  document.getElementById('do-tieu-de').textContent = 'Mở giúp em một lối khác nhé';
-  document.getElementById('do-chi-tiet').hidden = false;
-  document.getElementById('do').classList.add('hien');
-}, CHO_GIAY * 1000);
-
-/* Điện thoại: thanh địa chỉ co lại làm 100% hụt chiều cao. Đo bằng pixel thật. */
-function doChieuCao() {
-  var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-  document.getElementById('khung').style.height = h + 'px';
-}
-doChieuCao();
-window.addEventListener('resize', doChieuCao);
-if (window.visualViewport) window.visualViewport.addEventListener('resize', doChieuCao);
-</script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

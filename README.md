@@ -1,14 +1,11 @@
-# Thư đêm muộn — trang mở
+# Thư đêm muộn — THPT Định Quán
 
-Trang tĩnh mở ứng dụng **Thư đêm muộn** của Trường THPT Định Quán.
+Trang công khai. Chỉ chứa HTML/CSS/JS tĩnh — không có khoá, không có dữ liệu thư.
 
-Đây chỉ là một trang bọc: nó nhúng ứng dụng Google Apps Script vào một
-khung chiếm hết màn hình. Lý do cần nó — mở thẳng địa chỉ Apps Script thì
-Google luôn chèn một thanh *"Ứng dụng này do một người dùng Google Apps
-Script tạo"*, mà thanh đó nằm ở trang bao ngoài nên ứng dụng không gỡ được.
+| Đường dẫn | Dành cho |
+|---|---|
+| `/` | Học sinh viết thư và tra cứu bằng mã |
+| `/thay-co/` | Bàn tư vấn: đăng nhập, đọc thư, hồi âm |
 
-Mã nguồn ứng dụng nằm ở kho riêng, không công khai.
-
-## Sửa
-
-Đổi địa chỉ ứng dụng: sửa biến `URL_APP` trong `index.html`.
+Mọi lệnh đọc/ghi đi qua một Apps Script riêng (`api-thu`), trả JSON.
+Mã nguồn đầy đủ nằm ở kho riêng `hopthudemmuon`.

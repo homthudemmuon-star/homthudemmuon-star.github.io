@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" data-nen="sang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bàn tư vấn — Thư đêm muộn</title>
+<link rel="icon" href="../logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ban.css">
+</head>
+<body>
+
+<header class="thanh" id="thanh" hidden>
+  <div class="thanh-trai">
+    <strong>Bàn tư vấn</strong>
+    <span class="nhan-moi-truong" id="nhan-moi-truong"></span>
+  </div>
+  <div class="thanh-phai">
+    <span id="toi-la" class="mo"></span>
+    <button type="button" id="nut-nen" class="nut nhe" aria-label="Đổi nền sáng/tối">◐</button>
+    <button type="button" id="nut-thoat" class="nut nhe">Thoát</button>
+  </div>
+</header>
+
+<main id="than">
+
+  <!-- ───── đăng nhập ───── -->
+  <section id="man-dang-nhap" class="man giua">
+    <form class="the hep" id="form-dang-nhap">
+      <h1>Bàn tư vấn</h1>
+      <p class="mo">Thư đêm muộn — THPT Định Quán</p>
+      <label for="o-email">Email</label>
+      <input id="o-email" type="email" autocomplete="username" required>
+      <label for="o-mat-khau">Mật khẩu</label>
+      <input id="o-mat-khau" type="password" autocomplete="current-password" required>
+      <p class="loi" id="loi-dang-nhap" role="alert" hidden></p>
+      <button type="submit" class="nut chinh" id="nut-dang-nhap">Đăng nhập</button>
+    </form>
+  </section>
+
+  <!-- ───── mã một lần ───── -->
+  <section id="man-otp" class="man giua" hidden>
+    <form class="the hep" id="form-otp">
+      <h1>Mã một lần</h1>
+      <p class="mo">Thầy/cô xem hộp thư, mã gồm 6 chữ số và sống trong 5 phút.</p>
+      <label for="o-otp">Mã</label>
+      <input id="o-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+      <label class="hang-chon"><input type="checkbox" id="o-nho-may" checked>
+        Nhớ máy này 30 ngày</label>
+      <p class="mo nho">Mỗi lần gửi mã tốn một lượt email dùng chung với chuông báo thư Khẩn.</p>
+      <p class="loi" id="loi-otp" role="alert" hidden></p>
+      <button type="submit" class="nut chinh" id="nut-otp">Vào</button>
+      <button type="button" class="nut nhe" id="nut-huy-otp">Quay lại</button>
+    </form>
+  </section>
+
+  <!-- ───── đổi mật khẩu ───── -->
+  <section id="man-doi-mk" class="man giua" hidden>
+    <form class="the hep" id="form-doi-mk">
+      <h1>Đặt mật khẩu mới</h1>
+      <p class="mo">Mật khẩu hiện tại là mật khẩu tạm. Thầy/cô đặt lại trước khi làm việc.</p>
+      <label for="o-mk-cu">Mật khẩu hiện tại</label>
+      <input id="o-mk-cu" type="password" autocomplete="current-password" required>
+      <label for="o-mk-moi">Mật khẩu mới (ít nhất 10 ký tự)</label>
+      <input id="o-mk-moi" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="loi" id="loi-doi-mk" role="alert" hidden></p>
+      <button type="submit" class="nut chinh">Lưu</button>
+    </form>
+  </section>
+
+  <!-- ───── danh sách ───── -->
+  <section id="man-ds" class="man" hidden>
+    <div class="loc" id="loc" role="tablist"></div>
+    <div class="hang-tim">
+      <input id="o-tim" type="search" placeholder="Tìm theo mã thư, chủ đề, người xử lý…">
+      <button type="button" class="nut nhe" id="nut-lam-moi">Làm mới</button>
+    </div>
+    <p class="mo nho">Ô tìm không soi nội dung thư.</p>
+    <div id="bang-thu" class="bang"></div>
+    <p class="mo" id="ds-trong" hidden>Không có lá thư nào ở mục này.</p>
+  </section>
+
+  <!-- ───── một lá thư ───── -->
+  <section id="man-thu" class="man" hidden>
+    <button type="button" class="nut nhe" id="nut-ve-ds">← Danh sách</button>
+    <div id="chi-tiet"></div>
+  </section>
+
+</main>
+
+<p class="chan mo nho">Thư đêm muộn · Bàn tư vấn · nội dung thư không rời khỏi màn hình này.</p>
+
+<script src="js/api-tc.js"></script>
+<script src="js/ban.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Thư đêm muộn — trang của em. Bảng màu và font theo docs/hoc-sinh.md. */
+:root{
+  --navy:#263A5B; --lav:#A99BCB; --kem:#FFF8ED; --hong:#F2C8D2;
+  --vang:#F5D88A; --trang:#FFFEFA; --mo:#5C6B86; --vien:#E3E0D8;
+  --do:#B3303C;              /* chỉ dùng cho thứ mang nghĩa khẩn */
+  --xanh:#1F5B3A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  background:var(--trang); color:var(--navy); line-height:1.65; font-size:16px;
+}
+.boc{max-width:640px;margin:0 auto;padding:0 18px 56px}
+header.dau{padding:22px 0 10px;display:flex;align-items:center;gap:10px}
+header.dau b{font-size:17px;font-weight:700}
+header.dau span{font-size:13px;color:var(--mo)}
+
+h1{font-size:clamp(23px,5.2vw,30px);line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 6px}
+p.de{color:var(--mo);margin:0 0 20px}
+.the{background:var(--kem);border:1px solid var(--vien);border-radius:18px;padding:20px 18px;margin:0 0 16px}
+.the.giay{background:var(--kem)}
+.the.trang{background:var(--trang)}
+
+.de-buoc{margin:4px 0 14px}
+.de-buoc h2{font-size:18.5px;margin:0 0 4px;line-height:1.35}
+.de-buoc h2:focus-visible{outline:3px solid var(--lav);outline-offset:4px;border-radius:6px}
+.de-buoc p.de{margin:0;font-size:14.5px}
+.de-buoc + .chon{margin-bottom:22px}
+label.hoi{display:block;font-weight:600;margin:0 0 10px;font-size:15.5px}
+.chon{display:grid;gap:9px;margin:0 0 4px}
+@media(min-width:520px){.chon.doi{grid-template-columns:1fr 1fr}}
+.o{
+  display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:13px;
+  border:1.5px solid var(--vien);background:var(--trang);cursor:pointer;
+  font-size:15px;text-align:left;width:100%;color:inherit;font-family:inherit;line-height:1.4;
+}
+.o:hover{border-color:var(--lav)}
+.o[aria-pressed="true"]{border-color:var(--navy);background:#F3F0FA;font-weight:600}
+.o .bieu{font-size:19px;flex:none;line-height:1}
+.o:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+/* Khi đổi màn, mã nguồn đưa con trỏ về tiêu đề để người dùng trình đọc màn
+   hình biết mình đang ở đâu. Không vẽ khung quanh tiêu đề vì đó không phải
+   thứ người ta vừa bấm vào. */
+[tabindex="-1"]:focus{outline:none}
+
+textarea,input[type=text]{
+  width:100%;font:inherit;color:inherit;padding:13px 14px;border-radius:13px;
+  border:1.5px solid var(--vien);background:var(--trang);resize:vertical;
+}
+textarea{min-height:110px}
+textarea.lon{min-height:170px}
+.dem{font-size:12.5px;color:var(--mo);text-align:right;margin:5px 2px 0}
+
+.nut{
+  font:inherit;font-weight:600;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;
+  background:var(--navy);color:#fff;min-height:48px;
+}
+.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:var(--trang);color:var(--navy);border:1.5px solid var(--vien)}
+.nut.nho{padding:9px 16px;font-size:14px;min-height:40px}
+.hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.hang.cuoi{justify-content:space-between}
+
+.buoc{display:flex;gap:6px;margin:4px 0 18px}
+.buoc i{height:4px;flex:1;border-radius:3px;background:var(--vien)}
+.buoc i.xong{background:var(--lav)}
+.buoc i.nay{background:var(--navy)}
+
+.cuu{border:1.5px solid var(--do);background:#FFF5F5;border-radius:16px;padding:16px 16px 12px;margin:0 0 16px}
+.cuu b{display:block;color:var(--do);margin-bottom:6px;font-size:15px}
+.cuu ul{margin:0;padding-left:18px;font-size:14.5px}
+.cuu li{margin-bottom:5px}
+.cuu a{color:var(--navy)}
+
+.ma{
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:clamp(26px,7vw,34px);
+  font-weight:700;letter-spacing:.06em;text-align:center;margin:6px 0 2px;
+}
+.ma-boc{background:var(--vang);border-radius:18px;padding:18px 14px 14px;margin:0 0 14px}
+.ma-boc p{margin:0;text-align:center;font-size:13.5px;color:#5A4A17}
+
+.moc{list-style:none;margin:0;padding:0}
+.moc li{display:flex;gap:12px;align-items:flex-start;padding:0 0 16px;position:relative}
+.moc li::before{
+  content:'';width:13px;height:13px;border-radius:50%;background:var(--vien);
+  flex:none;margin-top:5px;z-index:1;
+}
+.moc li.xong::before{background:var(--xanh)}
+.moc li:not(:last-child)::after{
+  content:'';position:absolute;left:6px;top:18px;bottom:0;width:1.5px;background:var(--vien);
+}
+.moc .nhan{font-weight:600}
+.moc .phu{font-size:13.5px;color:var(--mo)}
+.moc li:not(.xong) .nhan{color:var(--mo);font-weight:500}
+
+.thu-tay{
+  background:var(--kem);border:1px solid var(--vien);border-radius:16px;padding:18px;
+  margin:0 0 12px;white-space:pre-wrap;
+}
+.thu-tay .ky{margin-top:12px;font-size:14px;color:var(--mo)}
+
+.loi{background:#FFF5F5;border:1.5px solid var(--do);color:var(--do);border-radius:13px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.xem-lai dt{font-size:13.5px;color:var(--mo);margin-top:14px}
+.xem-lai dd{margin:3px 0 0;white-space:pre-wrap}
+.xem-lai dd.trong{color:var(--mo);font-style:italic}
+footer{border-top:1px solid var(--vien);margin-top:34px;padding-top:16px;font-size:13.5px;color:var(--mo)}
+footer a{color:var(--navy)}
+.bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none !important}
