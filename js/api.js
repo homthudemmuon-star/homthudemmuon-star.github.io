@@ -38,7 +38,11 @@ function goi(hanhDong, thamSo, hanChoMs) {
     });
   }).catch(function (e) {
     clearTimeout(dongHo);
-    throw (e.name === 'AbortError') ? new Error('Mạng chậm quá, máy chủ chưa trả lời kịp.') : e;
+    if (e.name === 'AbortError') throw new Error('Mạng chậm quá, máy chủ chưa trả lời kịp. Em thử lại nhé.');
+    // TypeError của fetch nghĩa là chưa tới được máy chủ: mất mạng, hoặc
+    // mạng chặn. Không bao giờ để chữ "Failed to fetch" hiện ra màn của em.
+    if (e instanceof TypeError) throw new Error('Chưa nối được tới máy chủ. Em kiểm tra mạng rồi thử lại nhé.');
+    throw e;
   });
 }
 
