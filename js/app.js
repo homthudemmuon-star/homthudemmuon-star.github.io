@@ -26,8 +26,16 @@
 
   /* ───────── chuyển màn ───────── */
   var CAC_MAN = ['man-chao', 'man-cong', 'man-viet', 'man-xem-lai', 'man-da-gui', 'man-tra-cuu'];
+  /* Hai lớp nền theo việc em đang làm: nền đêm cho lúc em bước vào và lúc
+     thư bay đi, nền kem cho lúc em phải đọc và phải viết. Chữ dài trên nền
+     tối đọc mỏi hơn, nên bốn bước viết thư luôn ở nền sáng. */
+  var NEN = {
+    'man-chao': 'dem', 'man-cong': 'dem', 'man-da-gui': 'dem',
+    'man-viet': 'sang', 'man-xem-lai': 'sang', 'man-tra-cuu': 'sang'
+  };
   function di(ten) {
     CAC_MAN.forEach(function (m) { $(m).hidden = (m !== ten); });
+    document.body.className = NEN[ten] || 'sang';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     var h1 = $(ten).querySelector('h1, h2');
     if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
@@ -176,7 +184,7 @@
   }
 
   function oViet(c) {
-    var b = el('div', 'the trang');
+    var b = el('div', 'the');
     var id = 'o_' + c.ma;
     var nhan = el('label', 'hoi', c.nhan);
     nhan.setAttribute('for', id);
@@ -185,7 +193,7 @@
     t.id = id;
     t.value = CHU_NHAP[c.ma] || '';
     t.maxLength = 5000;
-    var dem = el('div', 'dem', '');
+    var dem = el('div', 'dem-chu', '');
     var capNhatDem = function () { dem.textContent = t.value.length + ' / 5000'; };
     t.addEventListener('input', function () {
       CHU_NHAP[c.ma] = t.value;
@@ -324,9 +332,9 @@
   function veTienTrinh(d) {
     var n = $('tra-ket-qua');
     n.innerHTML = '';
-    var the = el('div', 'the trang');
+    var the = el('div', 'the');
     the.appendChild(el('h2', '', 'Thư ' + d.ma_thu));
-    the.appendChild(el('p', 'dem', 'Em gửi lúc ' + ngayViet(d.luc_gui))).style.textAlign = 'left';
+    the.appendChild(el('p', 'dem-chu', 'Em gửi lúc ' + ngayViet(d.luc_gui))).style.textAlign = 'left';
     var ul = el('ul', 'moc');
     [['da_den_noi', 'Thư của em đã đến nơi', 'Thư đang nằm trong hàng đợi của thầy cô.'],
      ['da_duoc_doc', 'Đã có thầy cô đọc thư', d.nguoi_xu_ly ? d.nguoi_xu_ly + ' đang đọc thư của em.' : ''],
@@ -343,7 +351,20 @@
     the.appendChild(ul);
     n.appendChild(the);
 
+    /* Lá hồi âm trình bày như thư tay trên giấy kem, kèm bút danh và hình
+       hoa súng — không phải tên thật và không phải ảnh người thật. */
     (d.hoi_am || []).forEach(function (h) {
+      var dau = el('div', 'but-danh');
+      var hinh = document.createElement('div');
+      hinh.innerHTML = '<svg class="nv" width="46" height="46" role="img"' +
+        ' aria-label="Hoa Súng, bút danh của thầy cô Ban tư vấn"><use href="#nv-sung"/></svg>';
+      dau.appendChild(hinh.firstChild);
+      var ten = el('div');
+      ten.appendChild(el('b', '', h.but_danh));
+      ten.appendChild(el('span', '', 'Ban tư vấn · bút danh, không phải tên thật'));
+      dau.appendChild(ten);
+      n.appendChild(dau);
+
       var t = el('div', 'thu-tay');
       t.appendChild(el('div', '', h.noi_dung));
       t.appendChild(el('div', 'ky', '— ' + h.but_danh + ', ' + ngayViet(h.luc)));
